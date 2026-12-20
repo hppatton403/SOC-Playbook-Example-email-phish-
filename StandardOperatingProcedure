@@ -1,56 +1,52 @@
-## Document Information
+Procedure Name: Triaging Email Alert
+Document ID: IS100_1.5
+Department: Information Security, Security Operations Center
+Process Owner: Hannah Patton
+Created Date: 12/01/2026
+Last Updated: 12/22/2026
+Review Date: 12/22/2026
+Version: 1.5
+Status: APPROVED
 
-- Procedure Name:
-- Document ID:
-- Department:
-- Process Owner:
-- Created Date:
-- Last Updated:
-- Review Date:
-- Version: 1.0
-- Status: Draft / Approved / Retired
+## 1. Purpose ##
 
-## 1. Purpose
+The Security Operations Center (S0C) serves as the frontline response to cyber incidents. The SOC monitors, investigates, and remediates alerts concerning the GSU network. 
 
-Explain why this procedure exists.
 
-## 2. Scope
+## 2. Roles and Responsibilities ##
 
-Identify the teams, systems, and activities
-covered by this procedure.
-
-## 3. Roles and Responsibilities
-
-| Role | Responsibility |
-|---|---|
 | Process Owner | Maintains the procedure |
-| Team Lead | Reviews and approves |
-| Team Member | Follows the procedure |
+| Team Lead | Reviews and approves documentation| 
+| Team Member | Follows the procedure | Associates, Intermediates, Leads, etc
 
-## 4. Prerequisites
+## 3. Prerequisites ##
 
-List required access, tools, permissions,
-and information.
+REQUIRED TOOLS: Servicenow, Webservices, MS Defender, VirusTotal, Abuseipdb, Browserling, DUO
+REQUIRED PERMISSIONS: Read/write access to SNOW, MS Defender, DUO, and Webservices
+SLAs: "Critical" -> investigate within 1 hour
+"High" -> 2 hours
+"Medium" -> 24 hours
+"Low" -> 24 - 48 hours
 
-## 5. Procedure
+## 4. Procedure ##
 
-### Step 1: Preparation
+Sort alerts based on severity and "Oldest" -> "Newest". Assign yourself the ticket under "Assignee". Change the alert status to "In Progress". 
+-> Get context of the affected email users in the identity inventory (Webservices)
 
-Assign yourself the ticket under "Assignee". Change the alert status to "In Progress".
--> Get context of the affected email users in the identity inventory (Webservices).
+Investigate the email content, attachments, URL's, sender domain reputation (VT/Abuse ipdb), SPF/DKIM/DMARC checks using EML analyzer.
+-> Use sandbox environment (Browserling) for attachments and URL's
 
-Investigate the email content, attachments, URL's, sender domain reputation (VT/Abuse ipdb), SPF/DKIM checks using EML analyzer.
--> Use sandbox environment for attachments and URL's
-
-If not malicious, writeup a short summary explaining why and close as False Positive.
+If not malicious, writeup a short summary explaining why and close as "Benign, not malicious"
 
 If yes, email is malicious (and not caught by Transport Rules or MS AI):
--> Report it to MS (to train AI)
+
 -> Run a click report and identify happy clickers. Burn down the identified accounts (reset password, revoke session tokens, require MFA sign-in upon next login).
 -> Block sender address and/or domain
+-> Block URL's and attachments
+-> Send remediation notification email to affected users
 -> Expunge emails (may require escalation depending on org)
--> Send remediation notification email to identified users
--> Document artifacts in ticket, writeup summary, and close ticket as "True Positive"
+-> Report email to MS (to train AI)
+-> Document artifacts in ticket, writeup summary, and close ticket as "Malicious, true positive"
 
 
 
