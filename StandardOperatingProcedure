@@ -1,0 +1,58 @@
+## Document Information
+
+- Procedure Name:
+- Document ID:
+- Department:
+- Process Owner:
+- Created Date:
+- Last Updated:
+- Review Date:
+- Version: 1.0
+- Status: Draft / Approved / Retired
+
+## 1. Purpose
+
+Explain why this procedure exists.
+
+## 2. Scope
+
+Identify the teams, systems, and activities
+covered by this procedure.
+
+## 3. Roles and Responsibilities
+
+| Role | Responsibility |
+|---|---|
+| Process Owner | Maintains the procedure |
+| Team Lead | Reviews and approves |
+| Team Member | Follows the procedure |
+
+## 4. Prerequisites
+
+List required access, tools, permissions,
+and information.
+
+## 5. Procedure
+
+### Step 1: Preparation
+
+Assign yourself the ticket under "Assignee". Change the alert status to "In Progress".
+-> Get context of the affected email users in the identity inventory (Webservices).
+
+Investigate the email content, attachments, URL's, sender domain reputation (VT/Abuse ipdb), SPF/DKIM checks using EML analyzer.
+-> Use sandbox environment for attachments and URL's
+
+If not malicious, writeup a short summary explaining why and close as False Positive.
+
+If yes, email is malicious (and not caught by Transport Rules or MS AI):
+-> Report it to MS (to train AI)
+-> Run a click report and identify happy clickers. Burn down the identified accounts (reset password, revoke session tokens, require MFA sign-in upon next login).
+-> Block sender address and/or domain
+-> Expunge emails (may require escalation depending on org)
+-> Send remediation notification email to identified users
+-> Document artifacts in ticket, writeup summary, and close ticket as "True Positive"
+
+
+
+
+
